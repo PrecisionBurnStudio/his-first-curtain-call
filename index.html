@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#190b10">
+  <title>His First Curtain Call</title>
+  <style>
+    :root {
+      --wine: #3b101d;
+      --wine-deep: #190b10;
+      --gold: #d8b56b;
+      --cream: #f7eedf;
+      --muted: #d8c9bd;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--cream);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(126, 65, 54, .25), transparent 48%),
+        linear-gradient(180deg, #211016, #090709 78%);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .page { min-height: 100vh; overflow: hidden; }
+    header {
+      text-align: center;
+      padding: clamp(42px, 8vw, 78px) 18px 28px;
+    }
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: .28em;
+      font: 600 11px/1.5 Arial, sans-serif;
+    }
+    h1 {
+      margin: 13px 0 8px;
+      color: #f3d99e;
+      font-size: clamp(38px, 8vw, 76px);
+      line-height: 1.02;
+      font-weight: 400;
+      text-shadow: 0 3px 24px rgba(216,181,107,.2);
+    }
+    .subtitle {
+      margin: 0;
+      color: #fff7eb;
+      font-size: clamp(17px, 3vw, 25px);
+      font-style: italic;
+    }
+    .ornament {
+      width: min(240px, 55vw);
+      height: 1px;
+      margin: 24px auto 0;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .stage-wrap {
+      width: min(100%, 1000px);
+      margin: 0 auto;
+      padding: 0 clamp(10px, 3vw, 28px);
+    }
+    .stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      padding: clamp(12px, 3vw, 28px);
+      border: 1px solid rgba(216,181,107,.45);
+      border-radius: 16px;
+      background:
+        radial-gradient(ellipse at 50% 10%, rgba(255,220,151,.19), transparent 46%),
+        linear-gradient(90deg, #250912 0%, #5b1729 12%, #250912 23%, #17080d 50%, #250912 77%, #5b1729 88%, #250912 100%);
+      box-shadow: 0 22px 70px rgba(0,0,0,.65), inset 0 0 35px rgba(0,0,0,.7);
+      overflow: hidden;
+    }
+    .stage::before, .stage::after {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 16%;
+      pointer-events: none;
+      opacity: .9;
+      background: repeating-linear-gradient(90deg,
+        rgba(0,0,0,.34) 0 7px,
+        rgba(160,65,82,.18) 10px 17px,
+        rgba(0,0,0,.24) 22px 29px);
+      filter: drop-shadow(0 0 10px #12060a);
+    }
+    .stage::before { left: 0; border-right: 1px solid rgba(216,181,107,.18); }
+    .stage::after { right: 0; border-left: 1px solid rgba(216,181,107,.18); }
+    .video-frame {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 420px);
+      aspect-ratio: 9 / 16;
+      background: #000;
+      border: 3px solid #c9a45f;
+      border-radius: 5px;
+      box-shadow: 0 0 0 5px rgba(20,7,11,.8), 0 0 35px rgba(239,195,112,.25);
+      overflow: hidden;
+    }
+    .video-frame iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .caption {
+      max-width: 760px;
+      margin: 34px auto 0;
+      padding: 0 22px;
+      text-align: center;
+    }
+    .caption p {
+      margin: 0 auto;
+      max-width: 680px;
+      color: var(--muted);
+      font-size: clamp(17px, 2.5vw, 21px);
+      line-height: 1.8;
+    }
+    .proud {
+      margin-top: 18px !important;
+      color: var(--gold) !important;
+      font-size: clamp(22px, 4vw, 30px) !important;
+      font-style: italic;
+    }
+    .gallery {
+      width: min(1050px, 100%);
+      margin: 66px auto 0;
+      padding: 0 22px 64px;
+    }
+    .gallery h2 {
+      margin: 0 0 10px;
+      text-align: center;
+      color: #f0d49a;
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 400;
+    }
+    .gallery-intro {
+      margin: 0 0 28px;
+      color: var(--muted);
+      text-align: center;
+      font: 14px/1.7 Arial, sans-serif;
+    }
+    .photos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      align-items: start;
+    }
+    figure {
+      margin: 0;
+      padding: 10px;
+      background: linear-gradient(145deg, rgba(216,181,107,.5), rgba(64,25,34,.8));
+      border: 1px solid rgba(216,181,107,.45);
+      box-shadow: 0 12px 35px rgba(0,0,0,.45);
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 780px;
+      object-fit: contain;
+      background: #10090c;
+    }
+    figcaption {
+      padding: 12px 5px 5px;
+      text-align: center;
+      color: #f3dfb7;
+      font-size: 15px;
+      font-style: italic;
+    }
+    footer {
+      padding: 22px 16px 34px;
+      border-top: 1px solid rgba(216,181,107,.2);
+      text-align: center;
+      color: #a99587;
+      font: 12px/1.6 Arial, sans-serif;
+    }
+    @media (max-width: 650px) {
+      .stage { padding: 10px; border-radius: 9px; }
+      .stage::before, .stage::after { width: 10%; }
+      .video-frame { width: min(100%, 390px); }
+      .photos { grid-template-columns: 1fr; gap: 18px; }
+      .gallery { margin-top: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="eyebrow">A milestone to remember</div>
+      <h1>His First Curtain Call</h1>
+      <p class="subtitle">A Moment We'll Never Forget</p>
+      <div class="ornament"></div>
+    </header>
+
+    <section class="stage-wrap" aria-label="Choir performance video">
+      <div class="stage">
+        <div class="video-frame">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/YTwauTz2U-c?rel=0"
+            title="His First Curtain Call — choir performance"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="caption">
+      <p>Every performer has a first moment in the spotlight. Tonight was yours. May this be the first of many beautiful memories, wonderful performances, and dreams fulfilled.</p>
+      <p class="proud">We are so proud of you!</p>
+    </section>
+
+    <section class="gallery" aria-label="Photos from the special night">
+      <h2>Memories from the Night</h2>
+      <p class="gallery-intro">A first performance, a proud moment, and memories to keep forever.</p>
+      <div class="photos">
+        <figure>
+          <img src="assets/photo-together.jpg" alt="A photo together after the choir performance">
+          <figcaption>A proud moment together</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/photo-performance-night.jpg" alt="A photo after the choir performance">
+          <figcaption>One unforgettable night</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <footer>His First Curtain Call · A memory to treasure</footer>
+  </main>
+</body>
+</html>
